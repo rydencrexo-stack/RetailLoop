@@ -1,20 +1,6 @@
 node_modules/
-build/
 dist/
-coverage/
-.DS_Store
-*.log
-.env*
-!.env.example
-
-# Environment secrets
 .env
 .env.*
 !.env.example
-
-# Dependencies and build files
-node_modules/
-dist/
-
-# Archives
 *.zip
