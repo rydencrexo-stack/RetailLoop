@@ -1,0 +1,6 @@
+{
+  "name": "Urban Threads — RetailLoop",
+  "description": "Multi-branch retail operations, POS billing, inventory, and analytics dashboard for Urban Threads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

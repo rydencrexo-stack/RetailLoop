@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Threads — Overview Dashboard | RetailLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a71438750814bf50===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#3B82F6',
+            'accent-container': '#EFF6FF',
+            'on-accent-container': '#1D4ED8',
+            'success': '#12883E',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#166534',
+            'warning': '#A56A07',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#92400E',
+            'danger': '#DC2626',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#991B1B',
+            'light-primary': '#172B4D',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#EDF0FF',
+            'light-on-primary-container': '#172B4D',
+            'light-secondary': '#64748B',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#F1F5F9',
+            'light-on-secondary-container': '#334155',
+            'light-background': '#F8FAFC',
+            'light-on-background': '#172B4D',
+            'light-surface': '#FFFFFF',
+            'light-on-surface': '#172B4D',
+            'light-surface-container-low': '#F8FAFC',
+            'light-surface-container': '#F1F5F9',
+            'light-surface-container-high': '#E2E8F0',
+            'light-on-surface-variant': '#64748B',
+            'light-outline': '#CBD5E1',
+            'light-outline-variant': '#E5E7EB',
+            'light-error': '#DC2626',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FEE2E2',
+            'light-on-error-container': '#991B1B',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '24px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Wix Madefor Display"', 'sans-serif'],
+            'headline': ['"Wix Madefor Display"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', {lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700'}],
+            'display-lg-mobile': ['28px', {lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700'}],
+            'headline-lg': ['24px', {lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600'}],
+            'headline-md': ['18px', {lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600'}],
+            'title-md': ['15px', {lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600'}],
+            'body-md': ['14px', {lineHeight: '20px', letterSpacing: '0px', fontWeight: '400'}],
+            'body-sm': ['13px', {lineHeight: '18px', letterSpacing: '0px', fontWeight: '400'}],
+            'label-lg': ['13px', {lineHeight: '18px', letterSpacing: '0px', fontWeight: '600'}],
+            'label-sm': ['12px', {lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'mono-sm': ['12px', {lineHeight: '16px', letterSpacing: '0px', fontWeight: '500'}],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '240ms',
+            'surface-exit': '160ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .sidebar-collapsed .sidebar-label,
+    .sidebar-collapsed .sidebar-section-title,
+    .sidebar-collapsed .brand-text,
+    .sidebar-collapsed .profile-meta {
+      display: none;
+    }
+
+    .sidebar-collapsed {
+      width: 72px;
+    }
+  </style>
+</head>
+
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <!-- App Shell -->
+  <div class="min-h-screen flex bg-light-background">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)"
+      class="fixed inset-0 bg-light-primary/30 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar"
+      class="fixed lg:sticky top-0 left-0 z-50 min-h-screen w-64 bg-light-surface border-r border-light-outline-variant flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <!-- Top Brand & Navigation -->
+      <div class="flex flex-col">
+        <!-- Tenant Brand Header -->
+        <div
+          class="h-16 px-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrDHMFZwnOWICfWAsKWW377TmF8WbvBBUdt951sixx4kU0MOVtcRXvQqMWTjNDp7_BFhVMOKR2Azr1g1xgPhwap61AeWELFARTpKqsqgxAVf3eULZM7fJRMZnKI3nc8p3sqGbpbWrlHO5DZ7gNRceoNIw87GajUrgX3UWho5D19JnU3ri5xSMM9b4fhbe1Nlr0H-YUcqD3UusGMAcIKjKJgLLFWnfePmpUjQvdPlJqOlMsVYx4VEWER89GVdBQ"
+              alt="Urban Threads logo"
+              class="w-8 h-8 rounded-sm object-cover border border-light-outline-variant shrink-0"
+              data-stitch-original-src="1afcf1feeb89fd41===../../images/urban_threads_logo.jpg">
+            <div class="brand-text flex flex-col min-w-0">
+              <span data-design-text-token="title-md"
+                class="font-title text-title-md text-light-on-surface truncate">Urban Threads</span>
+              <span data-design-text-token="label-sm"
+                class="font-label text-label-sm text-light-on-surface-variant truncate">RetailLoop Suite</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleCollapseSidebar()" aria-label="Collapse sidebar"
+            class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+          </button>
+          <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation"
+            class="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-md">
+          <!-- Core Operations -->
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm"
+              class="sidebar-section-title px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Store</span>
+            <a href="#overview" aria-current="page"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm bg-light-primary text-light-on-primary transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">dashboard</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Overview</span>
+            </a>
+            <a href="#billing"
+              class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] shrink-0">point_of_sale</span>
+                <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Billing</span>
+              </span>
+              <span data-design-text-token="label-sm"
+                class="sidebar-label font-label text-label-sm px-1.5 py-0.5 rounded-sm bg-accent-container text-on-accent-container">POS</span>
+            </a>
+            <a href="#orders"
+              class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] shrink-0">receipt_long</span>
+                <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Orders</span>
+              </span>
+              <span data-design-text-token="label-sm"
+                class="sidebar-label font-label text-label-sm text-light-on-surface-variant tabular-nums">18</span>
+            </a>
+            <a href="#products"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">apparel</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Products</span>
+            </a>
+            <a href="#inventory"
+              class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] shrink-0">inventory_2</span>
+                <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Inventory</span>
+              </span>
+              <span class="sidebar-label w-2 h-2 rounded-full bg-warning" title="Low stock alerts"></span>
+            </a>
+            <a href="#customers"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">group</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Customers</span>
+            </a>
+          </div>
+
+          <!-- Growth & Retention -->
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm"
+              class="sidebar-section-title px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Growth</span>
+            <a href="#marketing"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">campaign</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Marketing</span>
+            </a>
+            <a href="#coupons"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">confirmation_number</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Coupons</span>
+            </a>
+            <a href="#loyalty"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">loyalty</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Loyalty</span>
+            </a>
+            <a href="#referrals"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">share</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Referrals</span>
+            </a>
+            <a href="#analytics"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">bar_chart</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Analytics</span>
+            </a>
+          </div>
+
+          <!-- Organization -->
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm"
+              class="sidebar-section-title px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Organization</span>
+            <a href="#staff"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">badge</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Staff</span>
+            </a>
+            <a href="#branches"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">storefront</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Branches</span>
+            </a>
+            <a href="#settings"
+              class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0">settings</span>
+              <span data-design-text-token="body-md" class="sidebar-label font-body text-body-md">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar -->
+      <div class="p-gutter-sm border-t border-light-outline-variant flex flex-col gap-1">
+        <a href="#help"
+          class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0">help</span>
+          <span data-design-text-token="body-sm" class="sidebar-label font-body text-body-sm">Help and support</span>
+        </a>
+        <a href="#account"
+          class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0">manage_accounts</span>
+          <span data-design-text-token="body-sm" class="sidebar-label font-body text-body-sm">Account settings</span>
+        </a>
+        <div
+          class="mt-gutter-xs pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ALJJyrDFhvvsNv4FnGXQNp0mUlpiGrf-3hupD_9HN2syebN3RSk_Wu-r0U3roby_fYc0jfz-5KySAr9fz3NiEpv5UfubMPkZ8suHDsFd5FtuKk9iduIJm6clA3GbKSqsce1iOxQKrapC36FWmxK0Rlp9qWm8SBl-3X06KS5CL2XHfvU-HCZ9zgllmW-vk-NDa6KAOrNzWt1P4sUjeA7--JpPAJe9pXsBCUhnWi54JbuHBXGzgePS3BU"
+            alt="Liam Vance" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant shrink-0"
+            data-stitch-original-src="b1b70a3a2737a217===../../images/avatar_owner.jpg">
+          <div class="profile-meta flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Liam
+              Vance</span>
+            <span data-design-text-token="label-sm"
+              class="font-label text-label-sm text-light-on-surface-variant truncate">Owner · Urban Threads</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header
+        class="sticky top-0 z-30 h-16 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <!-- Left: Mobile trigger, Breadcrumbs & Page Title -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation"
+            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Breadcrumb"
+              class="hidden sm:flex items-center gap-gutter-xs text-light-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Urban Threads</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span data-design-text-token="label-sm"
+                class="font-label text-label-sm text-light-on-surface">Overview</span>
+            </nav>
+            <h1 data-design-text-token="headline-md"
+              class="font-headline text-headline-md text-light-on-surface truncate">Overview</h1>
+          </div>
+        </div>
+
+        <!-- Right: Search, Branch Selector, Notifications, Profile -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Global Search -->
+          <div class="hidden md:flex relative items-center w-64 lg:w-72">
+            <span aria-hidden="true"
+              class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input type="search" placeholder="Search orders, SKUs, customers..." aria-label="Global search"
+              class="w-full pl-9 pr-12 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none transition duration-state-change">
+            <kbd
+              class="absolute right-2.5 px-1.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant font-mono">⌘K</kbd>
+          </div>
+
+          <!-- Branch Selector -->
+          <div class="relative">
+            <label for="branch-selector" class="sr-only">Select branch</label>
+            <select id="branch-selector" onchange="handleBranchChange(this.value)"
+              class="pl-gutter-sm pr-8 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-lg text-light-on-surface hover:bg-light-surface-container-low focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none transition duration-state-change cursor-pointer">
+              <option value="all">All Branches (3)</option>
+              <option value="soho">SoHo Flagship</option>
+              <option value="brooklyn">Brooklyn Heights</option>
+              <option value="austin">Austin Studio</option>
+            </select>
+          </div>
+
+          <!-- Notification Bell -->
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
+            type="button" onclick="showToast(&#39;4 low-stock alerts require attention in SoHo Flagship.&#39;)"
+            aria-label="Notifications"
+            class="relative inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status"
+              aria-label="Unread notifications"
+              class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-accent"></span>
+          </button>
+
+          <!-- Profile Menu Trigger -->
+          <button type="button" onclick="showToast(&#39;Signed in as Liam Vance (Owner — Urban Threads)&#39;)"
+            aria-label="Open profile menu"
+            class="inline-flex items-center gap-gutter-xs p-1 rounded-full hover:bg-light-surface-container-low transition duration-state-change cursor-pointer">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrDFhvvsNv4FnGXQNp0mUlpiGrf-3hupD_9HN2syebN3RSk_Wu-r0U3roby_fYc0jfz-5KySAr9fz3NiEpv5UfubMPkZ8suHDsFd5FtuKk9iduIJm6clA3GbKSqsce1iOxQKrapC36FWmxK0Rlp9qWm8SBl-3X06KS5CL2XHfvU-HCZ9zgllmW-vk-NDa6KAOrNzWt1P4sUjeA7--JpPAJe9pXsBCUhnWi54JbuHBXGzgePS3BU"
+              alt="Liam Vance" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant"
+              data-stitch-original-src="b1b70a3a2737a217===../../images/avatar_owner.jpg">
+            <span
+              class="material-symbols-outlined text-[16px] text-light-on-surface-variant hidden sm:inline-block">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-section">
+
+        <!-- Welcome & Quick Actions Row -->
+        <section class="gsap-stagger flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg"
+              class="font-headline text-headline-lg text-light-on-surface text-balance">Good morning, Liam</h2>
+            <p data-design-text-token="body-md" id="branch-subtitle"
+              class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Here is how Urban Threads is performing across all 3 branches today, Dec 9, 2026.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon"
+              type="button" onclick="showToast(&#39;Opening POS Billing terminal...&#39;)"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">point_of_sale</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">New sale</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary"
+              type="button" onclick="showToast(&#39;Opening Add Product drawer...&#39;)"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add product</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary"
+              type="button" onclick="showToast(&#39;Opening Add Customer form...&#39;)"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add customer</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Business Overview KPIs (5 Cards) -->
+        <section aria-label="Business overview metrics"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-gutter-md items-stretch">
+          <!-- KPI 1: Total Revenue -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="gsap-stagger h-full bg-light-surface border border-light-outline-variant rounded p-gutter-md shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm"
+                class="font-label text-label-sm text-light-on-surface-variant">Total revenue</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">payments</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-lg" id="kpi-revenue"
+                class="font-headline text-headline-lg text-light-on-surface tabular-nums">$48,290</p>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-sm"
+                  class="font-label text-label-sm px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">+14.2%</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">vs
+                  last month</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 2: Total Sales -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="gsap-stagger h-full bg-light-surface border border-light-outline-variant rounded p-gutter-md shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm"
+                class="font-label text-label-sm text-light-on-surface-variant">Total sales</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">shopping_bag</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-lg" id="kpi-sales"
+                class="font-headline text-headline-lg text-light-on-surface tabular-nums">612</p>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-sm"
+                  class="font-label text-label-sm px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">+9.8%</span>
+                <span data-design-text-token="body-sm"
+                  class="font-body text-body-sm text-light-on-surface-variant">units sold</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 3: Total Orders -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="gsap-stagger h-full bg-light-surface border border-light-outline-variant rounded p-gutter-md shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm"
+                class="font-label text-label-sm text-light-on-surface-variant">Total orders</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">receipt_long</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-lg" id="kpi-orders"
+                class="font-headline text-headline-lg text-light-on-surface tabular-nums">384</p>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-sm"
+                  class="font-label text-label-sm px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">+11.4%</span>
+                <span data-design-text-token="body-sm"
+                  class="font-body text-body-sm text-light-on-surface-variant">completed</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 4: Total Customers -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="gsap-stagger h-full bg-light-surface border border-light-outline-variant rounded p-gutter-md shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm"
+                class="font-label text-label-sm text-light-on-surface-variant">Total customers</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">group</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-lg" id="kpi-customers"
+                class="font-headline text-headline-lg text-light-on-surface tabular-nums">1,428</p>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-sm"
+                  class="font-label text-label-sm px-1.5 py-0.5 rounded-full bg-accent-container text-on-accent-container tabular-nums">+68</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">new
+                  this month</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 5: Repeat Customer Percentage -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="gsap-stagger h-full bg-light-surface border border-light-outline-variant rounded p-gutter-md shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex flex-col justify-between gap-gutter-sm sm:col-span-2 lg:col-span-1">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm"
+                class="font-label text-label-sm text-light-on-surface-variant">Repeat customers</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">autorenew</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-lg" id="kpi-repeat"
+                class="font-headline text-headline-lg text-light-on-surface tabular-nums">64.2%</p>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-sm"
+                  class="font-label text-label-sm px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">+3.1%</span>
+                <span data-design-text-token="body-sm"
+                  class="font-body text-body-sm text-light-on-surface-variant">loyalty retention</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Middle Row: Sales Performance Graph (8 cols) + Low Stock Alerts (4 cols) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Sales Performance Graph -->
+          <article
+            class="gsap-stagger lg:col-span-8 bg-light-surface border border-light-outline-variant rounded p-gutter-lg shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sales
+                  performance</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Daily
+                  gross revenue across selected branch scope</p>
+              </div>
+              <div
+                class="inline-flex items-center p-0.5 rounded-sm bg-light-surface-container border border-light-outline-variant self-start sm:self-auto"
+                role="tablist" aria-label="Chart timeframe">
+                <button type="button" role="tab" aria-selected="false" onclick="setChartRange(&#39;7d&#39;, this)"
+                  class="chart-tab px-gutter-sm py-1 rounded-sm text-label-sm font-label text-light-on-secondary-container hover:text-light-on-surface cursor-pointer">7D</button>
+                <button type="button" role="tab" aria-selected="true" onclick="setChartRange(&#39;30d&#39;, this)"
+                  class="chart-tab px-gutter-sm py-1 rounded-sm text-label-sm font-label bg-light-surface text-light-on-surface shadow-[0_1px_2px_rgba(23,43,77,0.04)] cursor-pointer">30D</button>
+                <button type="button" role="tab" aria-selected="false" onclick="setChartRange(&#39;90d&#39;, this)"
+                  class="chart-tab px-gutter-sm py-1 rounded-sm text-label-sm font-label text-light-on-secondary-container hover:text-light-on-surface cursor-pointer">90D</button>
+              </div>
+            </header>
+
+            <!-- Summary strip -->
+            <div class="flex flex-wrap items-center gap-gutter-lg pb-gutter-sm border-b border-light-outline-variant">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm"
+                  class="font-label text-label-sm text-light-on-surface-variant">Period revenue</span>
+                <span data-design-text-token="headline-md" id="chart-period-total"
+                  class="font-headline text-headline-md text-light-on-surface tabular-nums">$48,290.00</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm"
+                  class="font-label text-label-sm text-light-on-surface-variant">Avg. order value</span>
+                <span data-design-text-token="headline-md"
+                  class="font-headline text-headline-md text-light-on-surface tabular-nums">$125.75</span>
+              </div>
+              <div class="flex items-center gap-gutter-md ml-auto">
+                <span class="inline-flex items-center gap-1.5 text-label-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-accent"></span> Current period
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-label-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-outline"></span> Previous period
+                </span>
+              </div>
+            </div>
+
+            <!-- Clean SVG Area Chart -->
+            <div class="w-full pt-gutter-xs">
+              <svg id="sales-chart" viewBox="0 0 720 220" class="w-full h-56 overflow-visible" role="img"
+                aria-label="Sales performance line chart">
+                <defs>
+                  <linearGradient id="salesAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.14"></stop>
+                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Horizontal Gridlines -->
+                <line x1="40" y1="20" x2="700" y2="20" stroke="#E5E7EB" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="70" x2="700" y2="70" stroke="#E5E7EB" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="120" x2="700" y2="120" stroke="#E5E7EB" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="170" x2="700" y2="170" stroke="#E5E7EB"></line>
+
+                <!-- Y-Axis Labels -->
+                <text x="32" y="24" text-anchor="end"
+                  class="fill-light-on-surface-variant text-[11px] font-mono">$3k</text>
+                <text x="32" y="74" text-anchor="end"
+                  class="fill-light-on-surface-variant text-[11px] font-mono">$2k</text>
+                <text x="32" y="124" text-anchor="end"
+                  class="fill-light-on-surface-variant text-[11px] font-mono">$1k</text>
+                <text x="32" y="174" text-anchor="end"
+                  class="fill-light-on-surface-variant text-[11px] font-mono">$0</text>
+
+                <!-- Previous Period Line -->
+                <path id="chart-prev-path"
+                  d="M 40 135 C 120 128, 180 142, 260 118 C 340 94, 420 108, 500 88 C 580 72, 640 82, 700 66"
+                  fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4"></path>
+
+                <!-- Current Period Area & Line -->
+                <path id="chart-area-path"
+                  d="M 40 124 C 120 112, 180 95, 260 88 C 340 81, 420 62, 500 54 C 580 46, 640 34, 700 28 L 700 170 L 40 170 Z"
+                  fill="url(#salesAreaGrad)"></path>
+                <path id="chart-line-path"
+                  d="M 40 124 C 120 112, 180 95, 260 88 C 340 81, 420 62, 500 54 C 580 46, 640 34, 700 28" fill="none"
+                  stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"></path>
+
+                <!-- Highlight Point -->
+                <circle cx="500" cy="54" r="4.5" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2.5"></circle>
+                <circle cx="700" cy="28" r="4.5" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"></circle>
+
+                <!-- X-Axis Labels -->
+                <text x="40" y="194" text-anchor="start" class="fill-light-on-surface-variant text-[11px] font-body">Nov
+                  10</text>
+                <text x="205" y="194" text-anchor="middle"
+                  class="fill-light-on-surface-variant text-[11px] font-body">Nov 18</text>
+                <text x="370" y="194" text-anchor="middle"
+                  class="fill-light-on-surface-variant text-[11px] font-body">Nov 26</text>
+                <text x="535" y="194" text-anchor="middle"
+                  class="fill-light-on-surface-variant text-[11px] font-body">Dec 3</text>
+                <text x="700" y="194" text-anchor="end" class="fill-light-on-surface-variant text-[11px] font-body">Dec
+                  9</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Low Stock Alerts -->
+          <article
+            class="gsap-stagger lg:col-span-4 bg-light-surface border border-light-outline-variant rounded p-gutter-lg shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Low stock
+                  alerts</h3>
+                <!-- COMPONENT: badge-warning -->
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning"
+                  role="status"
+                  class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4 SKUs</span>
+                </span>
+              </div>
+              <a href="#inventory" data-design-text-token="label-sm"
+                class="font-label text-label-sm text-on-accent-container hover:underline shrink-0">View all</a>
+            </header>
+
+            <ul class="divide-y divide-light-outline-variant flex-1 flex flex-col justify-center">
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg"
+                    class="font-label text-label-lg text-light-on-surface truncate">Merino Crewneck · Charcoal M</span>
+                  <span data-design-text-token="mono-sm"
+                    class="font-mono text-mono-sm text-light-on-surface-variant">UT-MER-CHR-M · SoHo</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="label-sm"
+                    class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-danger-container text-on-danger-container tabular-nums">0
+                    left</span>
+                  <button type="button" onclick="showToast(&#39;Restock request created for UT-MER-CHR-M&#39;)"
+                    class="px-gutter-sm py-1 rounded-sm border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">Restock</button>
+                </div>
+              </li>
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg"
+                    class="font-label text-label-lg text-light-on-surface truncate">Tailored Linen Shirt · White
+                    L</span>
+                  <span data-design-text-token="mono-sm"
+                    class="font-mono text-mono-sm text-light-on-surface-variant">UT-LIN-WHT-L · Brooklyn</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="label-sm"
+                    class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums">3
+                    left</span>
+                  <button type="button" onclick="showToast(&#39;Restock request created for UT-LIN-WHT-L&#39;)"
+                    class="px-gutter-sm py-1 rounded-sm border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">Restock</button>
+                </div>
+              </li>
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg"
+                    class="font-label text-label-lg text-light-on-surface truncate">Selvedge Denim · Indigo 32</span>
+                  <span data-design-text-token="mono-sm"
+                    class="font-mono text-mono-sm text-light-on-surface-variant">UT-DEN-IND-32 · SoHo</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="label-sm"
+                    class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums">4
+                    left</span>
+                  <button type="button" onclick="showToast(&#39;Restock request created for UT-DEN-IND-32&#39;)"
+                    class="px-gutter-sm py-1 rounded-sm border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">Restock</button>
+                </div>
+              </li>
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg"
+                    class="font-label text-label-lg text-light-on-surface truncate">Classic Trench · Sand S</span>
+                  <span data-design-text-token="mono-sm"
+                    class="font-mono text-mono-sm text-light-on-surface-variant">UT-TRN-SND-S · Austin</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="label-sm"
+                    class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums">2
+                    left</span>
+                  <button type="button" onclick="showToast(&#39;Restock request created for UT-TRN-SND-S&#39;)"
+                    class="px-gutter-sm py-1 rounded-sm border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">Restock</button>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Bottom Row: Recent Transactions (7 cols) + Top-Selling Products (5 cols) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Recent Transactions -->
+          <article
+            class="gsap-stagger lg:col-span-7 bg-light-surface border border-light-outline-variant rounded shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex flex-col overflow-hidden">
+            <header
+              class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recent
+                  transactions</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Latest
+                  POS &amp; online orders across Urban Threads</p>
+              </div>
+              <a href="#orders" data-design-text-token="label-sm"
+                class="font-label text-label-sm text-on-accent-container hover:underline shrink-0">All orders</a>
+            </header>
+
+            <div class="w-full overflow-x-auto">
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Order ID</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Customer</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Branch</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant text-right">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Amount</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant text-right">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Status</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr class="hover:bg-light-surface-container-low transition duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="mono-sm"
+                          class="font-mono text-mono-sm text-light-on-surface tabular-nums">#UT-8492</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md"
+                            class="font-body text-body-md text-light-on-surface">Maya Lin</span>
+                          <span data-design-text-token="label-sm"
+                            class="font-label text-label-sm text-light-on-surface-variant">VIP Member · 2 items</span>
+                        </div>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="body-sm"
+                          class="font-body text-body-sm text-light-on-surface-variant">SoHo Flagship</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="body-md"
+                          class="font-body text-body-md text-light-on-surface tabular-nums">$184.00</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="label-sm"
+                          class="font-label text-label-sm inline-flex px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">Paid</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container-low transition duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="mono-sm"
+                          class="font-mono text-mono-sm text-light-on-surface tabular-nums">#UT-8491</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md"
+                            class="font-body text-body-md text-light-on-surface">Julian Brooks</span>
+                          <span data-design-text-token="label-sm"
+                            class="font-label text-label-sm text-light-on-surface-variant">Repeat · 1 item</span>
+                        </div>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="body-sm"
+                          class="font-body text-body-sm text-light-on-surface-variant">Brooklyn Heights</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="body-md"
+                          class="font-body text-body-md text-light-on-surface tabular-nums">$245.00</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="label-sm"
+                          class="font-label text-label-sm inline-flex px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">Paid</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container-low transition duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="mono-sm"
+                          class="font-mono text-mono-sm text-light-on-surface tabular-nums">#UT-8490</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md"
+                            class="font-body text-body-md text-light-on-surface">Elena Rostova</span>
+                          <span data-design-text-token="label-sm"
+                            class="font-label text-label-sm text-light-on-surface-variant">New · 3 items</span>
+                        </div>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="body-sm"
+                          class="font-body text-body-sm text-light-on-surface-variant">Austin Studio</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="body-md"
+                          class="font-body text-body-md text-light-on-surface tabular-nums">$312.50</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="label-sm"
+                          class="font-label text-label-sm inline-flex px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container">Pending</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container-low transition duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="mono-sm"
+                          class="font-mono text-mono-sm text-light-on-surface tabular-nums">#UT-8489</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md"
+                            class="font-body text-body-md text-light-on-surface">Marcus Chen</span>
+                          <span data-design-text-token="label-sm"
+                            class="font-label text-label-sm text-light-on-surface-variant">VIP Member · 2 items</span>
+                        </div>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="body-sm"
+                          class="font-body text-body-sm text-light-on-surface-variant">SoHo Flagship</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="body-md"
+                          class="font-body text-body-md text-light-on-surface tabular-nums">$168.00</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="label-sm"
+                          class="font-label text-label-sm inline-flex px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">Paid</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container-low transition duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="mono-sm"
+                          class="font-mono text-mono-sm text-light-on-surface tabular-nums">#UT-8488</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md"
+                            class="font-body text-body-md text-light-on-surface">Priya Patel</span>
+                          <span data-design-text-token="label-sm"
+                            class="font-label text-label-sm text-light-on-surface-variant">Repeat · 1 item</span>
+                        </div>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="body-sm"
+                          class="font-body text-body-sm text-light-on-surface-variant">Brooklyn Heights</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="body-md"
+                          class="font-body text-body-md text-light-on-surface tabular-nums">$96.00</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="label-sm"
+                          class="font-label text-label-sm inline-flex px-gutter-sm py-0.5 rounded-full bg-danger-container text-on-danger-container">Refunded</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Top-Selling Products -->
+          <article
+            class="gsap-stagger lg:col-span-5 bg-light-surface border border-light-outline-variant rounded p-gutter-lg shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Top-selling
+                  products</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Best
+                  performers this month by revenue</p>
+              </div>
+              <a href="#products" data-design-text-token="label-sm"
+                class="font-label text-label-sm text-on-accent-container hover:underline shrink-0">Catalog</a>
+            </header>
+
+            <ul class="divide-y divide-light-outline-variant flex-1 flex flex-col justify-center">
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrDIC-09OLY1xglc2nAYKoVyXHVFLpQqqtW95yRHLb8Ye0PAjfUPMHcWn5sPlOqq-d25j2-pQzBmhbqDIGsvoj-aB2Arp6wdQ0Vyk0V638OO5O6IC0T02smNoDrGW4qcG2KWp3VXo2MCpTneGstwsf32Ezuqmd54dwxC2nA9u-hQlplJ0OqnvbaCIYDMsB5QXeBH5eJkbtsrTLo-S_A6mAmUJzumq07OgTsBjb8AcvFzAq-wdVtIr-sG4YcKHxQ"
+                    alt="Merino Crewneck Sweater"
+                    class="w-11 h-11 rounded-sm object-cover border border-light-outline-variant shrink-0"
+                    data-stitch-original-src="e7a27368ce842ac8===../../images/prod_merino_sweater.jpg">
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg"
+                      class="font-label text-label-lg text-light-on-surface truncate">Merino Crewneck Sweater</span>
+                    <span data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant tabular-nums">142 units ·
+                      $110.00</span>
+                  </div>
+                </div>
+                <span data-design-text-token="title-md"
+                  class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">$15,620</span>
+              </li>
+
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrD8R1p0EOfsliM42hm5bdIIRBAxOC6XsF5hiYEQVjJVl2MKeGb1RyBSJGW7dUbfMuuUmRqkr-yGu-r9j3KikyU9p9E9QBrBdcDx46dM_ycI52t_IvgWc7qvmE2ooLcpfbXTtLcUFYEtTPFjfpstBtjizq2o5K7pC8kmqX8VdNqWo3wuiSXIiZaK0GWy2Q0N9FXZDIUfSz8-h3mXYaMhMO-dEru_WindRp6s_0cuGe2UwHLqXIfHRsErml033IY"
+                    alt="Selvedge Indigo Denim"
+                    class="w-11 h-11 rounded-sm object-cover border border-light-outline-variant shrink-0"
+                    data-stitch-original-src="94833580da90866d===../../images/prod_selvedge_denim.jpg">
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg"
+                      class="font-label text-label-lg text-light-on-surface truncate">Selvedge Indigo Denim</span>
+                    <span data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant tabular-nums">94 units ·
+                      $145.00</span>
+                  </div>
+                </div>
+                <span data-design-text-token="title-md"
+                  class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">$13,630</span>
+              </li>
+
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrDbgyMJEDwvDCCt6Q4JQoOAav9_u7Y8A6OxcG9eEHB_ZTn-rK-Hr6M8e6xCOOWeb9pkoMdiu74DB7srKoUfzm0o_tP-Z3deRweDC83y1TKURng4A5_wPTZ9nZhocyClDxuk4-PP6bvUmsIwpDEpIwtJXYrWfaZEJOyHDFuUMFbujOZ1MPzxQlUIAPyLZ5JNe5F5B1waSkmc4hLrhcu09vO8I8c3yotIyvFALvnVOqjAgCDcrJbzB5yPqw"
+                    alt="Classic Sand Trench Coat"
+                    class="w-11 h-11 rounded-sm object-cover border border-light-outline-variant shrink-0"
+                    data-stitch-original-src="9f5f50b202612a38===../../images/prod_trench_coat.jpg">
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg"
+                      class="font-label text-label-lg text-light-on-surface truncate">Classic Sand Trench Coat</span>
+                    <span data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant tabular-nums">46 units ·
+                      $245.00</span>
+                  </div>
+                </div>
+                <span data-design-text-token="title-md"
+                  class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">$11,270</span>
+              </li>
+
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrCYRrPc2wu48zrnis21BF4eoPrjadkXk4nPSIhkHPn3PMy_eTZufzYVVdhQ2IPS81CpQ5ZvKgSsFTdI_94FygD3j8J0vSRjhdYSZQVDyJBFfn12Zheh3C8Ky9ijL37Z-1Pz7Kz6Rux8J6ZiIEh2jb9cqHxrh9I9o8WuWrQj71RP3GfAWKI8AQ6XhuABiloQarBM4_UN2_nmp5j9-8zF-ZoV7p6oCE-EG6rIv34JwRh-Fkd0lqItxjXvcA"
+                    alt="Tailored White Linen Shirt"
+                    class="w-11 h-11 rounded-sm object-cover border border-light-outline-variant shrink-0"
+                    data-stitch-original-src="1a3a70393e32cc3b===../../images/prod_linen_shirt.jpg">
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg"
+                      class="font-label text-label-lg text-light-on-surface truncate">Tailored White Linen Shirt</span>
+                    <span data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant tabular-nums">81 units · $96.00</span>
+                  </div>
+                </div>
+                <span data-design-text-token="title-md"
+                  class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">$7,776</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 hidden items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary shadow-[0_4px_12px_rgba(23,43,77,0.16)]">
+    <span class="material-symbols-outlined text-[18px] text-accent">info</span>
+    <span id="toast-message" data-design-text-token="body-sm" class="font-body text-body-sm">Action triggered</span>
+  </div>
+
+  <!-- Interactive & GSAP Motion Script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    // Subtle GSAP staggered entrance (respecting prefers-reduced-motion)
+    window.addEventListener('DOMContentLoaded', () => {
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && !prefersReduced) {
+        gsap.from('.gsap-stagger', {
+          y: 10,
+          opacity: 0,
+          duration: 0.32,
+          stagger: 0.04,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        });
+      }
+    });
+
+    function toggleCollapseSidebar() {
+      const sidebar = document.getElementById('app-sidebar');
+      sidebar.classList.toggle('sidebar-collapsed');
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    const branchData = {
+      all: {subtitle: 'Here is how Urban Threads is performing across all 3 branches today, Dec 9, 2026.', rev: '$48,290', sales: '612', orders: '384', cust: '1,428', repeat: '64.2%'},
+      soho: {subtitle: 'Showing live performance for SoHo Flagship branch today, Dec 9, 2026.', rev: '$24,180', sales: '308', orders: '192', cust: '740', repeat: '68.5%'},
+      brooklyn: {subtitle: 'Showing live performance for Brooklyn Heights branch today, Dec 9, 2026.', rev: '$14,910', sales: '194', orders: '118', cust: '438', repeat: '61.0%'},
+      austin: {subtitle: 'Showing live performance for Austin Studio branch today, Dec 9, 2026.', rev: '$9,200', sales: '110', orders: '74', cust: '250', repeat: '57.4%'}
+    };
+
+    function handleBranchChange(branch) {
+      const d = branchData[branch] || branchData.all;
+      document.getElementById('branch-subtitle').textContent = d.subtitle;
+      document.getElementById('kpi-revenue').textContent = d.rev;
+      document.getElementById('kpi-sales').textContent = d.sales;
+      document.getElementById('kpi-orders').textContent = d.orders;
+      document.getElementById('kpi-customers').textContent = d.cust;
+      document.getElementById('kpi-repeat').textContent = d.repeat;
+      showToast('Switched view to ' + document.getElementById('branch-selector').selectedOptions[0].text);
+    }
+
+    const chartRanges = {
+      '7d': {
+        total: '$12,480.00',
+        line: 'M 40 132 C 140 118, 220 124, 310 92 C 410 68, 520 76, 610 48 L 700 40',
+        area: 'M 40 132 C 140 118, 220 124, 310 92 C 410 68, 520 76, 610 48 L 700 40 L 700 170 L 40 170 Z'
+      },
+      '30d': {
+        total: '$48,290.00',
+        line: 'M 40 124 C 120 112, 180 95, 260 88 C 340 81, 420 62, 500 54 C 580 46, 640 34, 700 28',
+        area: 'M 40 124 C 120 112, 180 95, 260 88 C 340 81, 420 62, 500 54 C 580 46, 640 34, 700 28 L 700 170 L 40 170 Z'
+      },
+      '90d': {
+        total: '$138,940.00',
+        line: 'M 40 148 C 140 140, 220 110, 320 104 C 420 98, 510 56, 600 44 L 700 22',
+        area: 'M 40 148 C 140 140, 220 110, 320 104 C 420 98, 510 56, 600 44 L 700 22 L 700 170 L 40 170 Z'
+      }
+    };
+
+    function setChartRange(range, btn) {
+      document.querySelectorAll('.chart-tab').forEach(el => {
+        el.setAttribute('aria-selected', 'false');
+        el.className = 'chart-tab px-gutter-sm py-1 rounded-sm text-label-sm font-label text-light-on-surface-variant hover:text-light-on-surface cursor-pointer';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'chart-tab px-gutter-sm py-1 rounded-sm text-label-sm font-label bg-light-surface text-light-on-surface shadow-[0_1px_2px_rgba(23,43,77,0.04)] cursor-pointer';
+
+      const data = chartRanges[range];
+      document.getElementById('chart-period-total').textContent = data.total;
+      document.getElementById('chart-line-path').setAttribute('d', data.line);
+      document.getElementById('chart-area-path').setAttribute('d', data.area);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+
+
+</body>
+
+</html>
